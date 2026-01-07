@@ -20,6 +20,7 @@ namespace JTGB_UF_7609_Config_Software
 {
     public partial class Form1 : Form
     {
+        private int intervalCnt = 0;
         private bool enterPressed = false; // 标志：是否按下回车键
         private byte sensorID = 0;
         private byte readBackFlag = 0;
@@ -156,66 +157,14 @@ namespace JTGB_UF_7609_Config_Software
                             if (buffer[0] == sensorID)
                             {
                                 Byte[] ramData = new Byte[4];
-                                ramData[3] = buffer[3]; ramData[2] = buffer[4]; ramData[1] = buffer[5]; ramData[0] = buffer[6];
+                                ramData[0] = buffer[4]; ramData[1] = buffer[3]; ramData[2] = buffer[6]; ramData[3] = buffer[5];
                                 float temp = BitConverter.ToSingle(ramData, 0);
-                                if (temp < 1000)
-                                {
-                                    textBox1.Text = temp.ToString("f3");
-                                    label1.Text = "uSv/h";
-                                }
-                                else
-                                {
-                                    temp = temp / 1000;
-                                    textBox1.Text = temp.ToString("f3");
-                                    label1.Text = "mSv/h";
-                                }
-                                ramData[3] = buffer[7]; ramData[2] = buffer[8]; ramData[1] = buffer[9]; ramData[0] = buffer[10];
+                                textBox1.Text = temp.ToString("f1");
+
+                                ramData[0] = buffer[8]; ramData[1] = buffer[7]; ramData[2] = buffer[10]; ramData[3] = buffer[9];
                                 temp = BitConverter.ToSingle(ramData, 0);
-                                textBox4.Text = temp.ToString("f3");//低报警阈值
+                                textBox4.Text = temp.ToString("f1");//低报警阈值
 
-                                ramData[3] = buffer[11]; ramData[2] = buffer[12]; ramData[1] = buffer[13]; ramData[0] = buffer[14];
-                                temp = BitConverter.ToSingle(ramData, 0);
-                                textBox15.Text = temp.ToString("f0");//高报警阈值
-
-                                ramData[3] = buffer[15]; ramData[2] = buffer[16]; ramData[1] = buffer[17]; ramData[0] = buffer[18];
-                                temp = BitConverter.ToUInt32(ramData, 0);
-                                textBox5.Text = temp.ToString("f0"); //cps1
-
-                                ramData[3] = buffer[19]; ramData[2] = buffer[20]; ramData[1] = buffer[21]; ramData[0] = buffer[22];
-                                temp = BitConverter.ToUInt32(ramData, 0);
-                                textBox6.Text = temp.ToString("f0"); //cps2
-
-                                ramData[3] = buffer[23]; ramData[2] = buffer[24]; ramData[1] = buffer[25]; ramData[0] = buffer[26];
-                                temp = BitConverter.ToSingle(ramData, 0);
-                                textBox13.Text = temp.ToString("f2");//探测器状态
-
-                                ramData[3] = buffer[27]; ramData[2] = buffer[28]; ramData[1] = buffer[29]; ramData[0] = buffer[30];
-                                temp = BitConverter.ToSingle(ramData, 0);
-                                textBox7.Text = temp.ToString("f2");//温度
-
-                                ramData[3] = buffer[31]; ramData[2] = buffer[32]; ramData[1] = buffer[33]; ramData[0] = buffer[34];
-                                temp = BitConverter.ToSingle(ramData, 0);
-                                textBox8.Text = temp.ToString("f5");//低灵敏度
-
-                                ramData[3] = buffer[35]; ramData[2] = buffer[36]; ramData[1] = buffer[37]; ramData[0] = buffer[38];
-                                temp = BitConverter.ToSingle(ramData, 0);
-                                textBox9.Text = temp.ToString("f5");//高灵敏度
-
-                                ramData[3] = buffer[39]; ramData[2] = buffer[40]; ramData[1] = buffer[41]; ramData[0] = buffer[42];
-                                temp = BitConverter.ToSingle(ramData, 0);
-                                textBox10.Text = temp.ToString("f5");//低死时间
-
-                                ramData[3] = buffer[43]; ramData[2] = buffer[44]; ramData[1] = buffer[45]; ramData[0] = buffer[46];
-                                temp = BitConverter.ToSingle(ramData, 0);
-                                textBox11.Text = temp.ToString("f5");//高死时间
-
-                                ramData[3] = buffer[47]; ramData[2] = buffer[48]; ramData[1] = buffer[49]; ramData[0] = buffer[50];
-                                temp = BitConverter.ToSingle(ramData, 0);
-                                textBox12.Text = temp.ToString("f0");//本底
-
-                                ramData[3] = buffer[23]; ramData[2] = buffer[24]; ramData[1] = buffer[25]; ramData[0] = buffer[26];
-                                temp = BitConverter.ToUInt32(ramData, 0);
-                                textBox14.Text = temp.ToString("f0"); //info
                             }
 
 
@@ -251,7 +200,7 @@ namespace JTGB_UF_7609_Config_Software
                 if (isFirstWrite)
                 {
                     // 写入标题
-                    string header = "年月日,时分秒,地址,实时剂量率,cps1,cps2,温度,";
+                    string header = "年月日,时分秒,地址,瞬时值,平均值,";
                     csvWriter.WriteLine(header);
                     isFirstWrite = false;
                 }
@@ -259,7 +208,7 @@ namespace JTGB_UF_7609_Config_Software
                 // 写入时间戳和数据
                 string date = DateTime.Now.ToString("yyyy-MM-dd");
                 string time = DateTime.Now.ToString("HH:mm:ss");
-                string dataLine = $"{date},{time},{string.Join(",", addr.ToString(), textBox1.Text+ label1.Text, textBox5.Text, textBox6.Text, textBox7.Text)}";
+                string dataLine = $"{date},{time},{string.Join(",", addr.ToString(), textBox1.Text, textBox4.Text)}";
                 csvWriter.WriteLine(dataLine);
                 csvWriter.Flush();
             }
@@ -292,7 +241,7 @@ namespace JTGB_UF_7609_Config_Software
                 byteArray[2] = 0x00;
                 byteArray[3] = 0x00;
                 byteArray[4] = 0x00;
-                byteArray[5] = 0x1D;
+                byteArray[5] = 0x04;
                 ushort crc16val = CalculateCrc(byteArray, 6);
                 byteArray[6] = (byte)(crc16val & 0xFF);
                 byteArray[7] = (byte)(crc16val >> 8);
@@ -459,12 +408,17 @@ namespace JTGB_UF_7609_Config_Software
         {
             if (autoAskFlag == 1 && serialPort.IsOpen)
             {
-                textBox2.Clear();
-                SendData((ushort)(comboBox1.SelectedIndex+1));
-                // 异步等待100毫秒
-                await Task.Delay(100);
-                // 读取串口回传数据
-                ReadSerialData();
+                intervalCnt++;
+                if (intervalCnt >= 60)
+                {
+                    intervalCnt = 0;
+                    textBox2.Clear();
+                    SendData((ushort)(comboBox1.SelectedIndex + 1));
+                    // 异步等待100毫秒
+                    await Task.Delay(100);
+                    // 读取串口回传数据
+                    ReadSerialData();
+                }
             }
         }
 

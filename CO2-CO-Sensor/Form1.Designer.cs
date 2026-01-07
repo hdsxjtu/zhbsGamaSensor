@@ -92,7 +92,7 @@
             // 
             this.comboBoxSerialPorts.FormattingEnabled = true;
             this.comboBoxSerialPorts.Location = new System.Drawing.Point(8, 8);
-            this.comboBoxSerialPorts.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.comboBoxSerialPorts.Margin = new System.Windows.Forms.Padding(2);
             this.comboBoxSerialPorts.Name = "comboBoxSerialPorts";
             this.comboBoxSerialPorts.Size = new System.Drawing.Size(82, 20);
             this.comboBoxSerialPorts.TabIndex = 2;
@@ -100,7 +100,7 @@
             // button1
             // 
             this.button1.Location = new System.Drawing.Point(18, 52);
-            this.button1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.button1.Margin = new System.Windows.Forms.Padding(2);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(108, 27);
             this.button1.TabIndex = 5;
@@ -111,7 +111,7 @@
             // button2
             // 
             this.button2.Location = new System.Drawing.Point(93, 8);
-            this.button2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.button2.Margin = new System.Windows.Forms.Padding(2);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(81, 21);
             this.button2.TabIndex = 6;
@@ -122,7 +122,7 @@
             // button3
             // 
             this.button3.Location = new System.Drawing.Point(178, 8);
-            this.button3.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.button3.Margin = new System.Windows.Forms.Padding(2);
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(83, 21);
             this.button3.TabIndex = 7;
@@ -163,9 +163,9 @@
             this.label1.AutoSize = true;
             this.label1.Location = new System.Drawing.Point(138, 159);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(35, 12);
+            this.label1.Size = new System.Drawing.Size(17, 12);
             this.label1.TabIndex = 9;
-            this.label1.Text = "uSv/h";
+            this.label1.Text = "米";
             // 
             // button5
             // 
@@ -230,7 +230,7 @@
             // button7
             // 
             this.button7.Location = new System.Drawing.Point(18, 89);
-            this.button7.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.button7.Margin = new System.Windows.Forms.Padding(2);
             this.button7.Name = "button7";
             this.button7.Size = new System.Drawing.Size(108, 27);
             this.button7.TabIndex = 48;
@@ -252,18 +252,18 @@
             this.label5.AutoSize = true;
             this.label5.Location = new System.Drawing.Point(138, 186);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(125, 12);
+            this.label5.Size = new System.Drawing.Size(95, 12);
             this.label5.TabIndex = 50;
-            this.label5.Text = "uSv/h     低报警阈值";
+            this.label5.Text = "米     平均值值";
             // 
             // label6
             // 
             this.label6.AutoSize = true;
             this.label6.Location = new System.Drawing.Point(138, 240);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(65, 12);
+            this.label6.Size = new System.Drawing.Size(29, 12);
             this.label6.TabIndex = 52;
-            this.label6.Text = "CPS 1     ";
+            this.label6.Text = "备用";
             // 
             // textBox5
             // 
@@ -279,9 +279,9 @@
             this.label7.AutoSize = true;
             this.label7.Location = new System.Drawing.Point(138, 267);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(65, 12);
+            this.label7.Size = new System.Drawing.Size(29, 12);
             this.label7.TabIndex = 54;
-            this.label7.Text = "CPS 2     \r\n";
+            this.label7.Text = "备用";
             // 
             // textBox6
             // 
@@ -297,9 +297,9 @@
             this.label8.AutoSize = true;
             this.label8.Location = new System.Drawing.Point(138, 321);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(89, 12);
+            this.label8.Size = new System.Drawing.Size(29, 12);
             this.label8.TabIndex = 56;
-            this.label8.Text = "℃        温度";
+            this.label8.Text = "备用";
             // 
             // textBox7
             // 
@@ -315,9 +315,9 @@
             this.label9.AutoSize = true;
             this.label9.Location = new System.Drawing.Point(138, 348);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(113, 12);
+            this.label9.Size = new System.Drawing.Size(29, 12);
             this.label9.TabIndex = 58;
-            this.label9.Text = "CPS/uSv/h 低灵敏度";
+            this.label9.Text = "备用";
             // 
             // textBox8
             // 
@@ -333,9 +333,9 @@
             this.label10.AutoSize = true;
             this.label10.Location = new System.Drawing.Point(446, 159);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(113, 12);
+            this.label10.Size = new System.Drawing.Size(29, 12);
             this.label10.TabIndex = 60;
-            this.label10.Text = "CPS/uSv/h 高灵敏度";
+            this.label10.Text = "备用";
             // 
             // textBox9
             // 
@@ -351,9 +351,9 @@
             this.label13.AutoSize = true;
             this.label13.Location = new System.Drawing.Point(446, 187);
             this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(113, 12);
+            this.label13.Size = new System.Drawing.Size(29, 12);
             this.label13.TabIndex = 62;
-            this.label13.Text = "S         低死时间";
+            this.label13.Text = "备用";
             // 
             // textBox10
             // 
@@ -369,9 +369,9 @@
             this.label14.AutoSize = true;
             this.label14.Location = new System.Drawing.Point(446, 215);
             this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(113, 12);
+            this.label14.Size = new System.Drawing.Size(29, 12);
             this.label14.TabIndex = 64;
-            this.label14.Text = "S         高死时间";
+            this.label14.Text = "备用";
             // 
             // textBox11
             // 
@@ -387,9 +387,9 @@
             this.label15.AutoSize = true;
             this.label15.Location = new System.Drawing.Point(446, 243);
             this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(89, 12);
+            this.label15.Size = new System.Drawing.Size(29, 12);
             this.label15.TabIndex = 66;
-            this.label15.Text = "Hz        本底";
+            this.label15.Text = "备用";
             // 
             // textBox12
             // 
@@ -405,9 +405,9 @@
             this.label16.AutoSize = true;
             this.label16.Location = new System.Drawing.Point(138, 294);
             this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(125, 12);
+            this.label16.Size = new System.Drawing.Size(29, 12);
             this.label16.TabIndex = 68;
-            this.label16.Text = "          探测器状态";
+            this.label16.Text = "备用";
             // 
             // textBox13
             // 
@@ -432,18 +432,18 @@
             this.label17.AutoSize = true;
             this.label17.Location = new System.Drawing.Point(446, 271);
             this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(89, 12);
+            this.label17.Size = new System.Drawing.Size(29, 12);
             this.label17.TabIndex = 70;
-            this.label17.Text = "          备用";
+            this.label17.Text = "备用";
             // 
             // label18
             // 
             this.label18.AutoSize = true;
             this.label18.Location = new System.Drawing.Point(138, 213);
             this.label18.Name = "label18";
-            this.label18.Size = new System.Drawing.Size(125, 12);
+            this.label18.Size = new System.Drawing.Size(29, 12);
             this.label18.TabIndex = 72;
-            this.label18.Text = "uSv/h     高报警阈值";
+            this.label18.Text = "备用";
             // 
             // textBox15
             // 
@@ -467,7 +467,7 @@
             // 
             this.comboBox1.FormattingEnabled = true;
             this.comboBox1.Location = new System.Drawing.Point(225, 56);
-            this.comboBox1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.comboBox1.Margin = new System.Windows.Forms.Padding(2);
             this.comboBox1.Name = "comboBox1";
             this.comboBox1.Size = new System.Drawing.Size(82, 20);
             this.comboBox1.TabIndex = 75;
@@ -485,7 +485,7 @@
             // 
             this.comboBox2.FormattingEnabled = true;
             this.comboBox2.Location = new System.Drawing.Point(726, 76);
-            this.comboBox2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.comboBox2.Margin = new System.Windows.Forms.Padding(2);
             this.comboBox2.Name = "comboBox2";
             this.comboBox2.Size = new System.Drawing.Size(82, 20);
             this.comboBox2.TabIndex = 77;
@@ -495,7 +495,7 @@
             // 
             this.comboBox3.FormattingEnabled = true;
             this.comboBox3.Location = new System.Drawing.Point(726, 114);
-            this.comboBox3.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.comboBox3.Margin = new System.Windows.Forms.Padding(2);
             this.comboBox3.Name = "comboBox3";
             this.comboBox3.Size = new System.Drawing.Size(82, 20);
             this.comboBox3.TabIndex = 78;
@@ -504,11 +504,11 @@
             // label21
             // 
             this.label21.AutoSize = true;
-            this.label21.Location = new System.Drawing.Point(201, 159);
+            this.label21.Location = new System.Drawing.Point(182, 159);
             this.label21.Name = "label21";
-            this.label21.Size = new System.Drawing.Size(65, 12);
+            this.label21.Size = new System.Drawing.Size(41, 12);
             this.label21.TabIndex = 79;
-            this.label21.Text = "实时剂量率";
+            this.label21.Text = "瞬时值";
             // 
             // label22
             // 
@@ -604,7 +604,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(862, 512);
+            this.ClientSize = new System.Drawing.Size(579, 512);
             this.Controls.Add(this.label30);
             this.Controls.Add(this.label27);
             this.Controls.Add(this.textBox18);
@@ -661,10 +661,10 @@
             this.Controls.Add(this.button1);
             this.Controls.Add(this.comboBoxSerialPorts);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "Form1";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "陕西中核贝森电子科技有限公司---传感器测试软件V1.0";
+            this.Text = "西安权科探测器测试软件-V1.0";
             this.Load += new System.EventHandler(this.Form1_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
