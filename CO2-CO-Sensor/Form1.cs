@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -156,14 +156,11 @@ namespace JTGB_UF_7609_Config_Software
 
                             if (buffer[0] == sensorID)
                             {
-                                Byte[] ramData = new Byte[4];
-                                ramData[0] = buffer[4]; ramData[1] = buffer[3]; ramData[2] = buffer[6]; ramData[3] = buffer[5];
-                                float temp = BitConverter.ToSingle(ramData, 0);
-                                textBox1.Text = temp.ToString("f1");
+                                ushort val1 = (ushort)((buffer[3] << 8) | buffer[4]);
+                                textBox1.Text = val1.ToString();
 
-                                ramData[0] = buffer[8]; ramData[1] = buffer[7]; ramData[2] = buffer[10]; ramData[3] = buffer[9];
-                                temp = BitConverter.ToSingle(ramData, 0);
-                                textBox4.Text = temp.ToString("f1");//低报警阈值
+                                ushort val2 = (ushort)((buffer[5] << 8) | buffer[6]);
+                                textBox4.Text = val2.ToString();//低报警阈值
 
                             }
 
@@ -241,7 +238,7 @@ namespace JTGB_UF_7609_Config_Software
                 byteArray[2] = 0x00;
                 byteArray[3] = 0x00;
                 byteArray[4] = 0x00;
-                byteArray[5] = 0x04;
+                byteArray[5] = 0x02;
                 ushort crc16val = CalculateCrc(byteArray, 6);
                 byteArray[6] = (byte)(crc16val & 0xFF);
                 byteArray[7] = (byte)(crc16val >> 8);
@@ -553,8 +550,7 @@ namespace JTGB_UF_7609_Config_Software
 
         private async void processingtextbox3()
         {
-            float[] parameter = new float[1];
-            byte[] byteArray = new byte[13];
+            byte[] byteArray = new byte[8];
             // 仅在回车键触发时执行逻辑
             if (enterPressed)
             {
@@ -568,21 +564,15 @@ namespace JTGB_UF_7609_Config_Software
                     if (serialPort.IsOpen)
                     {
                         byteArray[0] = (byte)(comboBox1.SelectedIndex + 1);
-                        byteArray[1] = 0x10;
+                        byteArray[1] = 0x06;
                         byteArray[2] = 0x00;
                         byteArray[3] = 0x02;
-                        byteArray[4] = 0x00;
-                        byteArray[5] = 0x02;
-                        byteArray[6] = 0x04;
-                        parameter[0] = float.Parse(textBox3.Text);
-                        byte[] var = BitConverter.GetBytes(parameter[0]);
-                        byteArray[10] = var[0];
-                        byteArray[9] = var[1];
-                        byteArray[8] = var[2];
-                        byteArray[7] = var[3];
-                        ushort crc16val = CalculateCrc(byteArray, 11);
-                        byteArray[11] = (byte)(crc16val & 0xFF);
-                        byteArray[12] = (byte)(crc16val >> 8);
+                        ushort val = ushort.Parse(textBox3.Text);
+                        byteArray[4] = (byte)(val >> 8);
+                        byteArray[5] = (byte)(val & 0xFF);
+                        ushort crc16val = CalculateCrc(byteArray, 6);
+                        byteArray[6] = (byte)(crc16val & 0xFF);
+                        byteArray[7] = (byte)(crc16val >> 8);
                         serialPort.Write(byteArray, 0, byteArray.Length);
 
                         // 异步等待100毫秒
@@ -594,7 +584,7 @@ namespace JTGB_UF_7609_Config_Software
                         // 读取串口回传数据
                         ReadSerialData();
 
-                        if (float.Parse(textBox3.Text) == float.Parse(textBox4.Text))
+                        if (ushort.Parse(textBox3.Text) == ushort.Parse(textBox4.Text))
                         {
                             MessageBox.Show("参数修改成功");
                         }
@@ -610,8 +600,7 @@ namespace JTGB_UF_7609_Config_Software
 
         private async void processingtextbox16()
         {
-            float[] parameter = new float[1];
-            byte[] byteArray = new byte[13];
+            byte[] byteArray = new byte[8];
 
             // 仅在回车键触发时执行逻辑
             if (enterPressed)
@@ -626,21 +615,15 @@ namespace JTGB_UF_7609_Config_Software
                     if (serialPort.IsOpen)
                     {
                         byteArray[0] = (byte)(comboBox1.SelectedIndex + 1);
-                        byteArray[1] = 0x10;
+                        byteArray[1] = 0x06;
                         byteArray[2] = 0x00;
                         byteArray[3] = 0x03;
-                        byteArray[4] = 0x00;
-                        byteArray[5] = 0x02;
-                        byteArray[6] = 0x04;
-                        parameter[0] = float.Parse(textBox16.Text);
-                        byte[] var = BitConverter.GetBytes(parameter[0]);
-                        byteArray[10] = var[0];
-                        byteArray[9] = var[1];
-                        byteArray[8] = var[2];
-                        byteArray[7] = var[3];
-                        ushort crc16val = CalculateCrc(byteArray, 11);
-                        byteArray[11] = (byte)(crc16val & 0xFF);
-                        byteArray[12] = (byte)(crc16val >> 8);
+                        ushort val = ushort.Parse(textBox16.Text);
+                        byteArray[4] = (byte)(val >> 8);
+                        byteArray[5] = (byte)(val & 0xFF);
+                        ushort crc16val = CalculateCrc(byteArray, 6);
+                        byteArray[6] = (byte)(crc16val & 0xFF);
+                        byteArray[7] = (byte)(crc16val >> 8);
                         serialPort.Write(byteArray, 0, byteArray.Length);
 
                         // 异步等待100毫秒
@@ -652,7 +635,7 @@ namespace JTGB_UF_7609_Config_Software
                         // 读取串口回传数据
                         ReadSerialData();
 
-                        if (float.Parse(textBox16.Text) == float.Parse(textBox15.Text))
+                        if (ushort.Parse(textBox16.Text) == ushort.Parse(textBox15.Text))
                         {
                             MessageBox.Show("参数修改成功");
                         }
@@ -668,8 +651,7 @@ namespace JTGB_UF_7609_Config_Software
 
         private async void processingtextbox18()
         {
-            float[] parameter = new float[1];
-            byte[] byteArray = new byte[13];
+            byte[] byteArray = new byte[8];
 
             // 仅在回车键触发时执行逻辑
             if (enterPressed)
@@ -684,21 +666,15 @@ namespace JTGB_UF_7609_Config_Software
                     if (serialPort.IsOpen)
                     {
                         byteArray[0] = (byte)(comboBox1.SelectedIndex + 1);
-                        byteArray[1] = 0x10;
+                        byteArray[1] = 0x06;
                         byteArray[2] = 0x00;
                         byteArray[3] = 0x02;
-                        byteArray[4] = 0x00;
-                        byteArray[5] = 0x02;
-                        byteArray[6] = 0x04;
-                        parameter[0] = float.Parse(textBox18.Text);
-                        byte[] var = BitConverter.GetBytes(parameter[0]);
-                        byteArray[10] = var[0];
-                        byteArray[9] = var[1];
-                        byteArray[8] = var[2];
-                        byteArray[7] = var[3];
-                        ushort crc16val = CalculateCrc(byteArray, 11);
-                        byteArray[11] = (byte)(crc16val & 0xFF);
-                        byteArray[12] = (byte)(crc16val >> 8);
+                        ushort val = ushort.Parse(textBox18.Text);
+                        byteArray[4] = (byte)(val >> 8);
+                        byteArray[5] = (byte)(val & 0xFF);
+                        ushort crc16val = CalculateCrc(byteArray, 6);
+                        byteArray[6] = (byte)(crc16val & 0xFF);
+                        byteArray[7] = (byte)(crc16val >> 8);
                         serialPort.Write(byteArray, 0, byteArray.Length);
 
                         // 异步等待100毫秒
@@ -710,7 +686,7 @@ namespace JTGB_UF_7609_Config_Software
                         // 读取串口回传数据
                         ReadSerialData();
 
-                        if (float.Parse(textBox18.Text) == float.Parse(textBox4.Text))
+                        if (ushort.Parse(textBox18.Text) == ushort.Parse(textBox4.Text))
                         {
                             MessageBox.Show("参数修改成功");
                         }
