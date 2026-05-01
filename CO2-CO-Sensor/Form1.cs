@@ -153,24 +153,23 @@ namespace JTGB_UF_7609_Config_Software
                         // 更新 UI 状态
                         Invoke((MethodInvoker)(() =>
                         {
-
                             if (buffer[0] == sensorID)
                             {
                                 ushort val1 = (ushort)((buffer[3] << 8) | buffer[4]);
-                                textBox1.Text = val1.ToString();
-
                                 ushort val2 = (ushort)((buffer[5] << 8) | buffer[6]);
-                                textBox4.Text = val2.ToString();//低报警阈值
 
+                                if (sensorID == (byte)(comboBox1.SelectedIndex + 1))
+                                {
+                                    textBox1.Text = val1.ToString();
+                                    textBox4.Text = val2.ToString();
+                                }
+                                else if (sensorID == (byte)(comboBox1.SelectedIndex + 2))
+                                {
+                                    textBox9.Text = val1.ToString();
+                                    textBox10.Text = val2.ToString();
+                                }
                             }
-
-
                         }));
-
-                        if (csvWriter != null)
-                        {
-                            this.Invoke((MethodInvoker)delegate { WriteToCsv(buffer[0], intValue); });
-                        }
                     }
                     else
                     {
@@ -190,14 +189,14 @@ namespace JTGB_UF_7609_Config_Software
             }
         }
 
-        private void WriteToCsv(byte addr, int value)
+        private void WriteToCsv()
         {
             try
             {
                 if (isFirstWrite)
                 {
                     // 写入标题
-                    string header = "年月日,时分秒,地址,瞬时值,平均值,";
+                    string header = "年月日,时分秒,地址1,瞬时值1,平均值1,地址2,瞬时值2,平均值2";
                     csvWriter.WriteLine(header);
                     isFirstWrite = false;
                 }
@@ -205,7 +204,7 @@ namespace JTGB_UF_7609_Config_Software
                 // 写入时间戳和数据
                 string date = DateTime.Now.ToString("yyyy-MM-dd");
                 string time = DateTime.Now.ToString("HH:mm:ss");
-                string dataLine = $"{date},{time},{string.Join(",", addr.ToString(), textBox1.Text, textBox4.Text)}";
+                string dataLine = $"{date},{time},{(comboBox1.SelectedIndex + 1)},{textBox1.Text},{textBox4.Text},{(comboBox1.SelectedIndex + 2)},{textBox9.Text},{textBox10.Text}";
                 csvWriter.WriteLine(dataLine);
                 csvWriter.Flush();
             }
@@ -316,10 +315,21 @@ namespace JTGB_UF_7609_Config_Software
             {
                 sensorID = (byte)(comboBox1.SelectedIndex + 1);
                 SendData((ushort)(comboBox1.SelectedIndex + 1));
-                // 异步等待100毫秒
                 await Task.Delay(100);
-                // 读取串口回传数据
                 ReadSerialData();
+
+                await Task.Delay(100);
+
+                sensorID = (byte)(comboBox1.SelectedIndex + 2);
+                SendData((ushort)(comboBox1.SelectedIndex + 2));
+                await Task.Delay(100);
+                ReadSerialData();
+
+                if (csvWriter != null)
+                {
+                    WriteToCsv();
+                }
+
                 button7.Enabled = true;
                 comboBox1.Enabled = true;
                 comboBox2.Enabled = true;
@@ -410,11 +420,23 @@ namespace JTGB_UF_7609_Config_Software
                 {
                     intervalCnt = 0;
                     textBox2.Clear();
+                    
+                    sensorID = (byte)(comboBox1.SelectedIndex + 1);
                     SendData((ushort)(comboBox1.SelectedIndex + 1));
-                    // 异步等待100毫秒
                     await Task.Delay(100);
-                    // 读取串口回传数据
                     ReadSerialData();
+
+                    await Task.Delay(100);
+
+                    sensorID = (byte)(comboBox1.SelectedIndex + 2);
+                    SendData((ushort)(comboBox1.SelectedIndex + 2));
+                    await Task.Delay(100);
+                    ReadSerialData();
+
+                    if (csvWriter != null)
+                    {
+                        WriteToCsv();
+                    }
                 }
             }
         }
