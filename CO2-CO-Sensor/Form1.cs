@@ -165,8 +165,8 @@ namespace JTGB_UF_7609_Config_Software
                                 }
                                 else if (sensorID == (byte)(comboBox1.SelectedIndex + 2))
                                 {
-                                    textBox9.Text = val1.ToString();
-                                    textBox10.Text = val2.ToString();
+                                    textBox30.Text = val1.ToString();
+                                    textBox29.Text = val2.ToString();
                                 }
                             }
                         }));
@@ -205,7 +205,7 @@ namespace JTGB_UF_7609_Config_Software
                 string date = DateTime.Now.ToString("yyyy-MM-dd");
                 string time = DateTime.Now.ToString("HH:mm:ss");
                 string dataLine1 = $"{date},{time},{(comboBox1.SelectedIndex + 1)},{textBox1.Text},{textBox4.Text}";
-                string dataLine2 = $"{date},{time},{(comboBox1.SelectedIndex + 2)},{textBox9.Text},{textBox10.Text}";
+                string dataLine2 = $"{date},{time},{(comboBox1.SelectedIndex + 2)},{textBox30.Text},{textBox29.Text}";
                 csvWriter.WriteLine(dataLine1);
                 csvWriter.WriteLine(dataLine2);
                 csvWriter.Flush();
@@ -315,8 +315,6 @@ namespace JTGB_UF_7609_Config_Software
             textBox2.Clear();
             if (serialPort.IsOpen)
             {
-                UpdateLabels();
-
                 sensorID = (byte)(comboBox1.SelectedIndex + 1);
                 SendData((ushort)(comboBox1.SelectedIndex + 1));
                 await Task.Delay(100);
@@ -349,19 +347,6 @@ namespace JTGB_UF_7609_Config_Software
 
 
 
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            UpdateLabels();
-        }
-
-        private void UpdateLabels()
-        {
-            label21.Text = $"地址{comboBox1.SelectedIndex + 1} 瞬时值";
-            label5.Text = $"地址{comboBox1.SelectedIndex + 1} 平均值";
-            label10.Text = $"地址{comboBox1.SelectedIndex + 2} 瞬时值";
-            label13.Text = $"地址{comboBox1.SelectedIndex + 2} 平均值";
-        }
-
         private void Form1_Load(object sender, EventArgs e)
         {
             textBox1.ReadOnly = true;
@@ -389,8 +374,6 @@ namespace JTGB_UF_7609_Config_Software
             }
             // 可选：设置默认选中项（例如第一个值：1）
             comboBox1.SelectedIndex = 0;
-            comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
-            UpdateLabels();
 
             // 新增 KeyDown 事件
             textBox3.KeyDown += TextBox3_KeyDown;
@@ -440,8 +423,6 @@ namespace JTGB_UF_7609_Config_Software
                     intervalCnt = 0;
                     textBox2.Clear();
                     
-                    UpdateLabels();
-
                     sensorID = (byte)(comboBox1.SelectedIndex + 1);
                     SendData((ushort)(comboBox1.SelectedIndex + 1));
                     await Task.Delay(100);
