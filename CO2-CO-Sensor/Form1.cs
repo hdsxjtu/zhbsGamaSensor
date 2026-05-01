@@ -196,7 +196,7 @@ namespace JTGB_UF_7609_Config_Software
                 if (isFirstWrite)
                 {
                     // 写入标题
-                    string header = "年月日,时分秒,地址1,瞬时值1,平均值1,地址2,瞬时值2,平均值2";
+                    string header = "年月日,时分秒,地址,瞬时值,平均值";
                     csvWriter.WriteLine(header);
                     isFirstWrite = false;
                 }
@@ -204,8 +204,10 @@ namespace JTGB_UF_7609_Config_Software
                 // 写入时间戳和数据
                 string date = DateTime.Now.ToString("yyyy-MM-dd");
                 string time = DateTime.Now.ToString("HH:mm:ss");
-                string dataLine = $"{date},{time},{(comboBox1.SelectedIndex + 1)},{textBox1.Text},{textBox4.Text},{(comboBox1.SelectedIndex + 2)},{textBox9.Text},{textBox10.Text}";
-                csvWriter.WriteLine(dataLine);
+                string dataLine1 = $"{date},{time},{(comboBox1.SelectedIndex + 1)},{textBox1.Text},{textBox4.Text}";
+                string dataLine2 = $"{date},{time},{(comboBox1.SelectedIndex + 2)},{textBox9.Text},{textBox10.Text}";
+                csvWriter.WriteLine(dataLine1);
+                csvWriter.WriteLine(dataLine2);
                 csvWriter.Flush();
             }
             catch (Exception ex)
@@ -313,6 +315,11 @@ namespace JTGB_UF_7609_Config_Software
             textBox2.Clear();
             if (serialPort.IsOpen)
             {
+                label21.Text = $"地址{comboBox1.SelectedIndex + 1} 瞬时值";
+                label5.Text = $"地址{comboBox1.SelectedIndex + 1} 平均值";
+                label10.Text = $"地址{comboBox1.SelectedIndex + 2} 瞬时值";
+                label13.Text = $"地址{comboBox1.SelectedIndex + 2} 平均值";
+
                 sensorID = (byte)(comboBox1.SelectedIndex + 1);
                 SendData((ushort)(comboBox1.SelectedIndex + 1));
                 await Task.Delay(100);
@@ -421,6 +428,11 @@ namespace JTGB_UF_7609_Config_Software
                     intervalCnt = 0;
                     textBox2.Clear();
                     
+                    label21.Text = $"地址{comboBox1.SelectedIndex + 1} 瞬时值";
+                    label5.Text = $"地址{comboBox1.SelectedIndex + 1} 平均值";
+                    label10.Text = $"地址{comboBox1.SelectedIndex + 2} 瞬时值";
+                    label13.Text = $"地址{comboBox1.SelectedIndex + 2} 平均值";
+
                     sensorID = (byte)(comboBox1.SelectedIndex + 1);
                     SendData((ushort)(comboBox1.SelectedIndex + 1));
                     await Task.Delay(100);
